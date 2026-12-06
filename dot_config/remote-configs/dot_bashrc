@@ -59,6 +59,29 @@ _docker_containers() {
 complete -F _docker_containers docker-volumes dlog
 
 #
+# kitten and root
+#
+# This file's folder: your home, also when root reads it in rootsh
+__bashrc_dir=${BASH_SOURCE[0]%/*}
+[[ $__bashrc_dir == /* ]] || __bashrc_dir=$HOME
+
+# `s` (kitten ssh) puts kitten in your home and on PATH only in the shell it starts.
+# The alias keeps its full path: `sudo kitten transfer …` works (alias sudo='sudo '
+# expands it), and so does kitten in rootsh, where SSH_KITTEN_KITTY_DIR is gone.
+__kitten=${SSH_KITTEN_KITTY_DIR:-$__bashrc_dir/.local/share/kitty-ssh-kitten/kitty/bin}/kitten
+[[ -x $__kitten ]] && alias kitten="$(printf %q "$__kitten")"
+unset __kitten
+
+# Root shell that keeps this .bashrc (kitten, docker-volumes, aliases, prompt) and the
+# current folder: use it instead of `sudo -i` or `sudo su`, which start root's own.
+rootsh() {
+  command sudo bash --rcfile "$__bashrc_dir/.bashrc" -i
+}
+
+# In rootsh: kitty's terminfo (xterm-kitty) was copied by `s` into your home, not root's
+[[ $EUID -eq 0 && -d $__bashrc_dir/.terminfo ]] && export TERMINFO_DIRS="$__bashrc_dir/.terminfo:"
+
+#
 # History
 #
 HISTCONTROL=ignoredups:erasedups

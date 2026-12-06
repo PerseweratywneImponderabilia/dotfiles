@@ -37,7 +37,7 @@ before running the command above.
 | `.config/fish/config.fish` | Interactive fish (started by kitty): `EDITOR`, `JAVA_HOME`, abbreviations, aliases, vi key bindings, fzf and zoxide |
 | `.config/kitty/` | kitty terminal and theme. `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` to the remote host |
 | `.ssh/config` | `Host *` defaults for the work servers (`TERM`, the old `ssh-rsa` algorithms); `User` comes from your `sshUser` |
-| `.config/remote-configs/` | Minimal `.bashrc`, `.inputrc` and `.vimrc` used on remote servers |
+| `.config/remote-configs/` | Minimal `.bashrc`, `.inputrc` and `.vimrc` used on remote servers. The `.bashrc` has `docker-volumes`, a `kitten` alias with its full path (so `sudo kitten …` works) and `rootsh`, a root shell that keeps this `.bashrc` |
 | `.config/niri/` | Niri compositor. `dms/` holds DankMaterialShell includes; `empty_` source files are written as empty files |
 | `.config/paru/paru.conf` | AUR helper settings (Arch-based machines only) |
 | `.config/topgrade.toml` | topgrade: steps that are disabled |
