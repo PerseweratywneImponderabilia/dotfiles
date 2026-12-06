@@ -152,3 +152,9 @@ end
 
 fzf --fish | source
 zoxide init fish | source
+
+# Prompt (~/.config/starship.toml); without starship, fish keeps its own.
+# starship shows the vi mode itself (❯ insert, ❮ normal) instead of fish's [I]/[N].
+if command -vq starship
+    starship init fish | source
+end

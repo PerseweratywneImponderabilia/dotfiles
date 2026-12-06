@@ -24,6 +24,11 @@ before running the command above.
   `$SHELL` gets bash.
 - **kitty starts fish** (`shell fish` in `kitty.conf`). fish is the
   interactive shell you work in; type `bash` when you need bash.
+- **The fish prompt is [starship](https://starship.rs)** (Nerd Font Symbols
+  preset, in `.config/starship.toml`), and kitty's font is **GoogleSansCode
+  Nerd Font**, which has the prompt's icons. The bootstrap `starship` and `font`
+  steps install both; without starship fish keeps its own prompt, and without
+  the font kitty uses its default one. bash keeps its own prompt.
 - **zoxide** handles quick navigation, in both fish and bash: `z sources`
   jumps to the most-used directory matching "sources" (e.g. `~/.local/sources`),
   and `zi` lets you pick one with fzf.
@@ -34,8 +39,9 @@ before running the command above.
 |---|---|
 | `.profile` | Login-shell setup for the whole session: XDG variables and `PATH` (every directory under `~/.local/bin`) |
 | `.bashrc` | Interactive bash: history, prompt, fzf and zoxide |
-| `.config/fish/config.fish` | Interactive fish (started by kitty): `EDITOR`, `JAVA_HOME`, abbreviations, aliases, vi key bindings, fzf and zoxide |
-| `.config/kitty/` | kitty terminal and theme. `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` to the remote host |
+| `.config/fish/config.fish` | Interactive fish (started by kitty): `EDITOR`, `JAVA_HOME`, abbreviations, aliases, vi key bindings, fzf, zoxide and the starship prompt |
+| `.config/starship.toml` | starship prompt: the Nerd Font Symbols preset, with `✗` after a failed command |
+| `.config/kitty/` | kitty terminal, font (GoogleSansCode Nerd Font) and theme. `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` to the remote host |
 | `.ssh/config` | `Host *` defaults for the work servers (`TERM`, the old `ssh-rsa` algorithms); `User` comes from your `sshUser` |
 | `.config/remote-configs/` | Minimal `.bashrc`, `.inputrc` and `.vimrc` used on remote servers. The `.bashrc` has `docker-volumes`, a `kitten` alias with its full path (so `sudo kitten …` works) and `rootsh`, a root shell that keeps this `.bashrc` |
 | `.config/niri/` | Niri compositor. `dms/` holds DankMaterialShell includes; `empty_` source files are written as empty files |
