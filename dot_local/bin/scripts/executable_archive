@@ -6,6 +6,9 @@
 #
 # Without -x/-z the mode is guessed: a directory argument is compressed,
 # anything else is extracted. Options must come before file names.
+# An archive unpacks next to itself: one top-level folder or file keeps its
+# name, several entries go into a new folder named after the archive; existing
+# names are never overwritten (NAME-2, NAME-3, ... instead).
 
 format="zip"
 level=5
@@ -18,6 +21,13 @@ mode=""
 err() { printf '%s\n' "$*" >&2; }
 die() { err "$@"; exit 1; }
 
+# Temporary extraction folder, removed when interrupted
+tmp=""
+cleanup() { [ -z "$tmp" ] || rm -rf -- "$tmp"; }
+trap 'cleanup; exit 130' INT
+trap 'cleanup; exit 143' TERM
+trap 'cleanup; exit 129' HUP
+
 show_help() {
   cat <<EOF
 Usage: ${0##*/} [options] file_or_dir ...
@@ -26,9 +36,10 @@ Mode (guessed when omitted: directory -> compress, otherwise extract):
   -x           Extract archive(s)
   -z           Compress one file or directory
 
-Extraction:
-  -c           Extract into the current directory (default: a new directory
-               named after the archive, next to the archive)
+Extraction (default: next to the archive; one top-level folder or file keeps
+its name, several entries go into a new folder named after the archive; an
+existing name is not overwritten, NAME-2, NAME-3, ... is used instead):
+  -c           Extract into the current directory instead
 
 Compression:
   -f FORMAT    zip, 7z, tar, tar.gz|tgz, tar.bz2, tar.xz, tar.zst (default: zip)
@@ -65,6 +76,29 @@ strip_ext() {
     *.tar.*) printf '%s\n' "${1%.tar.*}" ;;
     *) printf '%s\n' "${1%.*}" ;;
   esac
+}
+
+# Print the name of the only entry (file or folder) in directory $1;
+# fail if it holds none or several
+only_entry() {
+  found=""
+  for e in "$1"/* "$1"/.[!.]* "$1"/..?*; do
+    [ -e "$e" ] || [ -L "$e" ] || continue
+    [ -z "$found" ] || return 1
+    found=$e
+  done
+  [ -n "$found" ] || return 1
+  printf '%s\n' "${found##*/}"
+}
+
+# Print $1$2 if nothing has that name yet, else the first free $1-2$2, $1-3$2, ...
+# ($2: an extension to keep at the end, e.g. .pdf)
+free_name() {
+  n=1; cand=$1$2
+  while [ -e "$cand" ] || [ -L "$cand" ]; do
+    n=$((n + 1)); cand="$1-$n$2"
+  done
+  printf '%s\n' "$cand"
 }
 
 while getopts "xczf:l:o:Fvh" opt; do
@@ -149,7 +183,7 @@ extract_one() {
       return 1
     fi
     if "$single" -dc -- "$archive" > "$out.part" && mv -f -- "$out.part" "$out"; then
-      $verbose && printf '%s -> %s\n' "$src" "$out"
+      printf '%s -> %s\n' "$src" "$out"
       return 0
     fi
     rm -f -- "$out.part"
@@ -158,18 +192,40 @@ extract_one() {
   fi
 
   if $extracthere; then
-    dest=.
-  else
-    dest="$(dirname "$archive")/$(strip_ext "$name")"
-    mkdir -p -- "$dest" || { err "Error: cannot create '$dest'."; return 1; }
+    run_extract || { err "Error: extraction failed: '$src'"; return 1; }
+    printf '%s -> %s\n' "$src" "$PWD"
+    return 0
   fi
 
-  if ! (cd "$dest" && run_extract); then
-    $extracthere || rmdir -- "$dest" 2>/dev/null   # drop it only if empty
+  # Unpack into a hidden folder next to the archive, then move the result into
+  # place, so an archive that holds one folder does not end up as NAME/NAME/.
+  parent=$(dirname "$archive")
+  tmp=$(mktemp -d "$parent/.archive.XXXXXX") || {
+    tmp=""; err "Error: cannot create a folder in '$parent'."; return 1
+  }
+  chmod "$(umask -S)" "$tmp"   # mktemp makes it 0700, and a moved folder keeps that
+  if ! (cd "$tmp" && run_extract); then
+    cleanup; tmp=""
     err "Error: extraction failed: '$src'"
     return 1
   fi
-  $verbose && printf '%s -> %s\n' "$src" "$dest"
+
+  if entry=$(only_entry "$tmp"); then
+    # One folder or file: it keeps its name (a taken name gets -2, -3, ...
+    # before a file's extension: raport-2.pdf)
+    base=$entry; ext=""
+    if [ -f "$tmp/$entry" ] && [ ! -L "$tmp/$entry" ]; then
+      base=$(strip_ext "$entry")
+      if [ -n "$base" ]; then ext=${entry#"$base"}; else base=$entry; fi
+    fi
+    dest=$(free_name "$parent/$base" "$ext")
+    mv -- "$tmp/$entry" "$dest" && rmdir -- "$tmp"
+  else
+    dest=$(free_name "$parent/$(strip_ext "$name")")
+    mv -- "$tmp" "$dest"
+  fi || { err "Error: cannot move the unpacked files out of '$tmp'."; tmp=""; return 1; }
+  tmp=""
+  printf '%s -> %s\n' "$src" "$dest"
   return 0
 }
 

@@ -59,7 +59,7 @@ _docker_containers() {
 complete -F _docker_containers docker-volumes dlog
 
 #
-# kitten and root
+# kitten, archive and root
 #
 # This file's folder: your home, also when root reads it in rootsh
 __bashrc_dir=${BASH_SOURCE[0]%/*}
@@ -72,7 +72,11 @@ __kitten=${SSH_KITTEN_KITTY_DIR:-$__bashrc_dir/.local/share/kitty-ssh-kitten/kit
 [[ -x $__kitten ]] && alias kitten="$(printf %q "$__kitten")"
 unset __kitten
 
-# Root shell that keeps this .bashrc (kitten, docker-volumes, aliases, prompt) and the
+# archive (unpack/pack), copied here by `s` (kitty's ssh.conf). Full path for the same
+# reasons: `sudo archive …` and rootsh, whose PATH does not have your ~/.local/bin.
+[[ -x $__bashrc_dir/.local/bin/archive ]] && alias archive="$(printf %q "$__bashrc_dir/.local/bin/archive")"
+
+# Root shell that keeps this .bashrc (kitten, archive, docker-volumes, aliases, prompt) and the
 # current folder: use it instead of `sudo -i` or `sudo su`, which start root's own.
 rootsh() {
   command sudo bash --rcfile "$__bashrc_dir/.bashrc" -i

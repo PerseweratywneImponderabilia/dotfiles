@@ -47,15 +47,15 @@ before running the command above.
 | `.config/fish/config.fish` | Interactive fish (started by kitty): `EDITOR`, `JAVA_HOME`, abbreviations, aliases, vi key bindings, fzf, zoxide, the starship prompt and the settings of done |
 | `.config/fish/conf.d/done.fish` | fish plugin done; not stored here: `.chezmoiexternal.toml` downloads a pinned release |
 | `.config/starship.toml` | starship prompt: the Nerd Font Symbols preset, with `✗` after a failed command |
-| `.config/kitty/` | kitty terminal, font (GoogleSansCode Nerd Font) and theme. `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` to the remote host |
+| `.config/kitty/` | kitty terminal, font (GoogleSansCode Nerd Font) and theme. `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` and `archive` to the remote host |
 | `.ssh/config` | `Host *` defaults for the work servers (`TERM`, the old `ssh-rsa` algorithms); `User` comes from your `sshUser` |
-| `.config/remote-configs/` | Minimal `.bashrc`, `.inputrc` and `.vimrc` used on remote servers. The `.bashrc` has `docker-volumes`, a `kitten` alias with its full path (so `sudo kitten …` works) and `rootsh`, a root shell that keeps this `.bashrc` |
+| `.config/remote-configs/` | Minimal `.bashrc`, `.inputrc` and `.vimrc` used on remote servers. The `.bashrc` has `docker-volumes`, `kitten` and `archive` aliases with their full paths (so `sudo kitten …` and `sudo archive …` work) and `rootsh`, a root shell that keeps this `.bashrc` |
 | `.config/niri/` | Niri compositor. `dms/` holds DankMaterialShell includes; `empty_` source files are written as empty files |
 | `.config/paru/paru.conf` | AUR helper settings (Arch-based machines only) |
 | `.config/topgrade.toml` | topgrade: steps that are disabled |
 | `.config/mimeapps.list` | Default applications |
 | `.java/deployment/security/exception.sites` | Java Web Start exception list needed by `exhibeon` (from work-utilities) |
-| `.local/bin/scripts/archive` | Extract or create archives; guesses the mode from its arguments |
+| `.local/bin/scripts/archive` | Extract or create archives; guesses the mode from its arguments. An archive unpacks next to itself without a doubled folder (`NAME-2` when the name is taken). `s` also copies it to servers |
 | `.local/share/applications/` | Menu entries for Mirth Connect Administrator (`mirth-launcher`) and Linphone (`linphone`) |
 | `.local/share/icons/` | Icons for those menu entries |
 
