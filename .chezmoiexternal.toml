@@ -1,0 +1,10 @@
+# Files chezmoi downloads instead of keeping them in this repo. Pinned to a release and
+# checked against its sha256: to update, change the tag in the URL and the hash
+# (curl -fsSL <url> | sha256sum), then run `chezmoi apply`.
+
+# fish plugin "done" (https://github.com/franciscolourenco/done): a desktop notification
+# when a long command finishes while you look at another window. Settings: config.fish.
+[".config/fish/conf.d/done.fish"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/franciscolourenco/done/1.21.1/conf.d/done.fish"
+    checksum.sha256 = "402a83d98d815ff3972cac136d205391a61d6175cc3f8aff15bda018259678ba"

@@ -1,9 +1,12 @@
-if test -e /usr/share/cachyos-fish-config/conf.d/done.fish
-    source /usr/share/cachyos-fish-config/conf.d/done.fish
-end
-
+# done (conf.d/done.fish, downloaded by chezmoi: .chezmoiexternal.toml): a desktop
+# notification when a command that ran over 10 s finishes while you look elsewhere.
 set -U __done_min_cmd_duration 10000
 set -U __done_notification_urgency_level low
+# On Wayland done can't tell which window has focus (xprop sees only X11 windows), so in
+# kitty it asks kitty: needs allow_remote_control in kitty.conf, and jq.
+if set -q KITTY_WINDOW_ID
+    set -g __done_kitty_remote_control 1
+end
 
 # ========================
 # Environment

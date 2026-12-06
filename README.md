@@ -29,6 +29,11 @@ before running the command above.
   Nerd Font**, which has the prompt's icons. The bootstrap `starship` and `font`
   steps install both; without starship fish keeps its own prompt, and without
   the font kitty uses its default one. bash keeps its own prompt.
+- **A command that ran over 10 s shows a desktop notification** when it
+  finishes while you look at another window (fish plugin
+  [done](https://github.com/franciscolourenco/done)). On Wayland done can't
+  see which window has focus, so in kitty it asks kitty (remote control, needs
+  `jq`); `git` commands other than push, pull and fetch never notify.
 - **zoxide** handles quick navigation, in both fish and bash: `z sources`
   jumps to the most-used directory matching "sources" (e.g. `~/.local/sources`),
   and `zi` lets you pick one with fzf.
@@ -39,7 +44,8 @@ before running the command above.
 |---|---|
 | `.profile` | Login-shell setup for the whole session: XDG variables and `PATH` (every directory under `~/.local/bin`) |
 | `.bashrc` | Interactive bash: history, prompt, fzf and zoxide |
-| `.config/fish/config.fish` | Interactive fish (started by kitty): `EDITOR`, `JAVA_HOME`, abbreviations, aliases, vi key bindings, fzf, zoxide and the starship prompt |
+| `.config/fish/config.fish` | Interactive fish (started by kitty): `EDITOR`, `JAVA_HOME`, abbreviations, aliases, vi key bindings, fzf, zoxide, the starship prompt and the settings of done |
+| `.config/fish/conf.d/done.fish` | fish plugin done; not stored here: `.chezmoiexternal.toml` downloads a pinned release |
 | `.config/starship.toml` | starship prompt: the Nerd Font Symbols preset, with `✗` after a failed command |
 | `.config/kitty/` | kitty terminal, font (GoogleSansCode Nerd Font) and theme. `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` to the remote host |
 | `.ssh/config` | `Host *` defaults for the work servers (`TERM`, the old `ssh-rsa` algorithms); `User` comes from your `sshUser` |
@@ -61,6 +67,9 @@ before running the command above.
   regenerate `~/.config/chezmoi/chezmoi.toml`.
 - **Executables** are stored with the `executable_` prefix
   (`chezmoi add` sets it automatically for executable files).
+- **Other people's files** (plugins) are not copied into this repo:
+  `.chezmoiexternal.toml` downloads them, pinned to a release and checked
+  against its sha256. To update one, change the tag and the hash there.
 - **No secrets.** This repo is public: keep passwords, tokens and keys in
   Passbolt and read them at runtime (for example with `pbpass` from work-utilities).
 - **Per-person values** go in `[data]` of `.chezmoi.toml.tmpl` with
