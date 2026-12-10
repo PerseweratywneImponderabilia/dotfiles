@@ -47,9 +47,9 @@ before running the command above.
 | `.config/fish/config.fish` | Interactive fish (started by kitty): `EDITOR`, `JAVA_HOME`, abbreviations, aliases, vi key bindings, fzf, zoxide, the starship prompt and the settings of done |
 | `.config/fish/conf.d/done.fish` | fish plugin done; not stored here: `.chezmoiexternal.toml` downloads a pinned release |
 | `.config/starship.toml` | starship prompt: the Nerd Font Symbols preset, with `✗` after a failed command |
-| `.config/kitty/` | kitty terminal, font (GoogleSansCode Nerd Font) and theme. `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` and `archive` to the remote host |
+| `.config/kitty/` | kitty terminal, font (GoogleSansCode Nerd Font) and theme. `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` and `archive` to the remote host, plus what any `ssh.d/*.conf` lists (added per machine, e.g. by a bootstrap) |
 | `.ssh/config` | `Host *` defaults for the work servers (`TERM`, the old `ssh-rsa` algorithms); `User` comes from your `sshUser` |
-| `.config/remote-configs/` | Minimal `.bashrc`, `.inputrc` and `.vimrc` used on remote servers. The `.bashrc` has `docker-volumes`, `kitten` and `archive` aliases with their full paths (so `sudo kitten …` and `sudo archive …` work) and `rootsh`, a root shell that keeps this `.bashrc` |
+| `.config/remote-configs/` | Minimal `.bashrc`, `.inputrc` and `.vimrc` used on remote servers. The `.bashrc` has `docker-volumes`, aliases with full paths for `kitten` and for every command `s` copies into `~/.local/bin` (so `sudo kitten …` and `sudo archive …` work) and `rootsh`, a root shell that keeps this `.bashrc` |
 | `.config/niri/` | Niri compositor. `dms/` holds DankMaterialShell includes; `empty_` source files are written as empty files |
 | `.config/paru/paru.conf` | AUR helper settings (Arch-based machines only) |
 | `.config/topgrade.toml` | topgrade: steps that are disabled |

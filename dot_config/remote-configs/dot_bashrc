@@ -72,12 +72,18 @@ __kitten=${SSH_KITTEN_KITTY_DIR:-$__bashrc_dir/.local/share/kitty-ssh-kitten/kit
 [[ -x $__kitten ]] && alias kitten="$(printf %q "$__kitten")"
 unset __kitten
 
-# archive (unpack/pack), copied here by `s` (kitty's ssh.conf). Full path for the same
-# reasons: `sudo archive …` and rootsh, whose PATH does not have your ~/.local/bin.
-[[ -x $__bashrc_dir/.local/bin/archive ]] && alias archive="$(printf %q "$__bashrc_dir/.local/bin/archive")"
+# Commands `s` copies into ~/.local/bin (archive, and whatever kitty's ssh.d/*.conf adds):
+# aliased with their full path for the same reasons, `sudo <command> …` and rootsh, whose
+# PATH does not have your ~/.local/bin.
+for __cmd in "$__bashrc_dir"/.local/bin/*; do
+  [[ -f $__cmd && -x $__cmd && ${__cmd##*/} =~ ^[A-Za-z0-9._+-]+$ ]] &&
+    alias "${__cmd##*/}=$(printf %q "$__cmd")"
+done
+unset __cmd
 
-# Root shell that keeps this .bashrc (kitten, archive, docker-volumes, aliases, prompt) and the
-# current folder: use it instead of `sudo -i` or `sudo su`, which start root's own.
+# Root shell that keeps this .bashrc (kitten, the ~/.local/bin commands, docker-volumes,
+# aliases, prompt) and the current folder: use it instead of `sudo -i` or `sudo su`,
+# which start root's own.
 rootsh() {
   command sudo bash --rcfile "$__bashrc_dir/.bashrc" -i
 }
