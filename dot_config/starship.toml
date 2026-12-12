@@ -10,6 +10,17 @@
 [character]
 error_symbol = "[✗](bold red)"
 
+# Connected VPNs, e.g. "󰖂 pixel wml": pixel = FortiClient (fctvpn*), the others are
+# facilities connected with `vpn <code>` (interface vpn-<code>). Only lists
+# /sys/class/net, so it costs a few ms per prompt.
+[custom.vpn]
+when = 'ls /sys/class/net | grep -qE "^(fctvpn|vpn-)"'
+command = 'ls /sys/class/net | sed -n "s/^fctvpn.*/pixel/p; s/^vpn-//p" | sort -u | paste -sd " "'
+shell = ["sh"]
+symbol = "󰖂 "
+style = "bold green"
+format = "[$symbol$output]($style) "
+
 # --- preset: nerd-font-symbols ---
 [aws]
 symbol = " "
