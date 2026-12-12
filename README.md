@@ -46,8 +46,8 @@ before running the command above.
 | `.bashrc` | Interactive bash: history, prompt, fzf and zoxide |
 | `.config/fish/config.fish` | Interactive fish (started by kitty): `EDITOR`, `JAVA_HOME`, abbreviations, aliases, vi key bindings, fzf, zoxide, the starship prompt and the settings of done |
 | `.config/fish/conf.d/done.fish` | fish plugin done; not stored here: `.chezmoiexternal.toml` downloads a pinned release |
-| `.config/starship.toml` | starship prompt: the Nerd Font Symbols preset, with `✗` after a failed command |
-| `.config/kitty/` | kitty terminal, font (GoogleSansCode Nerd Font) and theme. `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` and `archive` to the remote host, plus what any `ssh.d/*.conf` lists (added per machine, e.g. by a bootstrap) |
+| `.config/starship.toml` | starship prompt: the Nerd Font Symbols preset, with `✗` after a failed command. A template that also pastes in every `~/.config/starship.d/*.toml` (see Conventions) |
+| `.config/kitty/` | kitty terminal, font (GoogleSansCode Nerd Font) and theme; `kitty.conf` reads `local.conf` last, if there is one (see Conventions). `ssh.conf` makes `kitten ssh` (alias `s`) copy the files from `remote-configs` and `archive` to the remote host, plus what any `ssh.d/*.conf` lists (added per machine, e.g. by a bootstrap) |
 | `.ssh/config` | `Host *` defaults for the work servers (`TERM`, the old `ssh-rsa` algorithms); `User` comes from your `sshUser` |
 | `.config/remote-configs/` | Minimal `.bashrc`, `.inputrc` and `.vimrc` used on remote servers. The `.bashrc` has `docker-volumes`, aliases with full paths for `kitten` and for every command `s` copies into `~/.local/bin` (so `sudo kitten …` and `sudo archive …` work) and `rootsh`, a root shell that keeps this `.bashrc` |
 | `.config/niri/` | Niri compositor. `dms/` holds DankMaterialShell includes; `empty_` source files are written as empty files |
@@ -79,6 +79,23 @@ before running the command above.
   `sshUser` there and run `chezmoi apply`. Templates read it with
   `index . "sshUser"`, so a machine that hasn't re-run `chezmoi init` still
   renders.
+- **Per-machine and work-only settings stay out of the shared files.** The files
+  here are the same on every machine; what differs goes in a file of its own
+  that the shared one reads, and that the dotfiles don't contain:
+  - `~/.config/kitty/local.conf`: your own kitty settings, read last by
+    `kitty.conf`, so they win (e.g. `hide_window_decorations yes` for no title
+    bar; that one needs a new kitty, not `ctrl+shift+r`). Not there: nothing
+    happens.
+  - `~/.config/starship.d/*.toml`: starship has no include, so
+    `starship.toml` is a template that pastes these in when chezmoi applies
+    it. A drop-in may only add tables that `starship.toml` doesn't define.
+    After adding or changing one: `chezmoi apply ~/.config/starship.toml`.
+  - `~/.config/kitty/ssh.d/*.conf` (more files for `s` to copy) and
+    `~/.config/topgrade.d/` work the same way.
+
+  The work-utilities bootstrap writes the work parts there (the connected VPNs
+  in the prompt, its scripts for `s`, its topgrade commands), so machines set up
+  without it get none of them.
 - **`~/.ssh/config` is replaced without asking**, also when you wrote it by
   hand. On a machine that already has one: `chezmoi init` (asks for the
   login), `chezmoi diff ~/.ssh/config`, copy anything you want to keep, then

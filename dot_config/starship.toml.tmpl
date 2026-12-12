@@ -1,7 +1,8 @@
 # starship prompt (https://starship.rs), started by ~/.config/fish/config.fish.
 # Needs a Nerd Font in the terminal: kitty uses GoogleSansCode Nerd Font (kitty.conf).
 #
-# Our settings, then the "Nerd Font Symbols" preset, generated with
+# Written by chezmoi from a template in the dotfiles: our settings, the drop-ins, then
+# the "Nerd Font Symbols" preset, generated with
 #   starship preset nerd-font-symbols      (starship 1.28.0)
 # To regenerate it, keep everything above the preset's [aws] section and replace the rest.
 "$schema" = 'https://starship.rs/config-schema.json'
@@ -10,16 +11,14 @@
 [character]
 error_symbol = "[✗](bold red)"
 
-# Connected VPNs, e.g. "󰖂 pixel wml": pixel = FortiClient (fctvpn*), the others are
-# facilities connected with `vpn <code>` (interface vpn-<code>). Only lists
-# /sys/class/net, so it costs a few ms per prompt.
-[custom.vpn]
-when = 'ls /sys/class/net | grep -qE "^(fctvpn|vpn-)"'
-command = 'ls /sys/class/net | sed -n "s/^fctvpn.*/pixel/p; s/^vpn-//p" | sort -u | paste -sd " "'
-shell = ["sh"]
-symbol = "󰖂 "
-style = "bold green"
-format = "[$symbol$output]($style) "
+# Drop-ins: ~/.config/starship.d/*.toml, pasted in when chezmoi applies this file (the
+# work-utilities bootstrap writes one with the connected VPNs). A drop-in may only add
+# tables not defined here. After changing one: chezmoi apply ~/.config/starship.toml
+{{- range glob (joinPath .chezmoi.homeDir ".config/starship.d/*.toml") }}
+
+# --- starship.d/{{ base . }} ---
+{{ include . | trim }}
+{{- end }}
 
 # --- preset: nerd-font-symbols ---
 [aws]
