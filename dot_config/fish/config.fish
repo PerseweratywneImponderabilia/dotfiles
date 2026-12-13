@@ -74,6 +74,7 @@ abbr cs "cd ~/.local/sources && claude"  # Claude Code for support work
 # ========================
 alias v="$EDITOR"
 alias g="git"
+alias c="claude"
 alias s="kitten ssh"
 alias jctl="journalctl -p 3 -xb"
 alias tb="nc termbin.com 9999"
