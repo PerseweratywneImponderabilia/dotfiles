@@ -53,7 +53,7 @@ before running the command above.
 | `.config/niri/` | Niri compositor. `dms/` holds DankMaterialShell includes; `empty_` source files are written as empty files |
 | `.config/paru/paru.conf` | AUR helper settings (Arch-based machines only) |
 | `.config/topgrade.toml` | topgrade: steps that are disabled |
-| `.config/mimeapps.list` | Default applications |
+| `.config/niri-mimeapps.list` | Default applications in niri sessions (read before `mimeapps.list`). `~/.config/mimeapps.list` itself is not managed: KDE and GNOME write it whenever you pick a default app |
 | `.local/bin/scripts/archive` | Extract or create archives; guesses the mode from its arguments. An archive unpacks next to itself without a doubled folder (`NAME-2` when the name is taken). `s` also copies it to servers |
 
 ## Conventions

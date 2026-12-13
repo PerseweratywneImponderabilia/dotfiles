@@ -1,15 +1,9 @@
-[Added Associations]
-text/html=com.brave.Browser.desktop;zen.desktop;
-x-scheme-handler/chrome=com.brave.Browser.desktop;zen.desktop;
-x-scheme-handler/http=com.brave.Browser.desktop;zen.desktop;
-x-scheme-handler/https=com.brave.Browser.desktop;zen.desktop;
-
 [Default Applications]
 application/x-extension-htm=com.brave.Browser.desktop;zen.desktop;
 application/x-extension-html=com.brave.Browser.desktop;zen.desktop;
 application/x-extension-shtml=com.brave.Browser.desktop;zen.desktop;
 application/x-extension-xht=com.brave.Browser.desktop;zen.desktop;
-application/x-extension-xhtml=com.brave.Browser.desktop;zen.desktop;zen.desktop;
+application/x-extension-xhtml=com.brave.Browser.desktop;zen.desktop;
 application/xhtml+xml=com.brave.Browser.desktop;zen.desktop;
 audio/aac=mpv.desktop
 audio/flac=mpv.desktop
@@ -62,7 +56,6 @@ x-scheme-handler/chrome=com.brave.Browser.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 x-scheme-handler/clockify=clockify.desktop
 x-scheme-handler/discord=vesktop.desktop
-x-scheme-handler/forticlient=FortiClient.desktop
 x-scheme-handler/http=brave-browser.desktop
 x-scheme-handler/https=brave-browser.desktop
 x-scheme-handler/webcal=brave-browser.desktop
