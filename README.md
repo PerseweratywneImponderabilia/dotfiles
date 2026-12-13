@@ -94,7 +94,9 @@ before running the command above.
   in the prompt, its scripts for `s`, its topgrade commands), so machines set up
   without it get none of them. The same goes for work applications: the
   bootstrap writes the Mirth and Linphone menu entries, and `exhibeon` its own
-  Java exception list.
+  Java exception list. These files used to be here: `.chezmoiremove` deletes
+  them on machines where their application (`mirth-launcher`, `linphone`, Oracle
+  JDK 8) isn't installed.
 - **`~/.ssh/config` is replaced without asking**, also when you wrote it by
   hand. On a machine that already has one: `chezmoi init` (asks for the
   login), `chezmoi diff ~/.ssh/config`, copy anything you want to keep, then

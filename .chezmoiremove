@@ -1,0 +1,16 @@
+{{- /* Work files these dotfiles used to install; the work-utilities bootstrap and
+       `exhibeon` write them now (2026-12-13). Each is removed only where its
+       application is missing, so machines set up by the bootstrap keep theirs (its
+       mirth, linphone and java8 steps run before its chezmoi step). */ -}}
+{{- $home := .chezmoi.homeDir }}
+{{- if not (stat (joinPath $home ".local/bin/mirth-launcher")) }}
+.local/share/applications/mirth.desktop
+.local/share/icons/mirth.png
+{{- end }}
+{{- if not (stat (joinPath $home ".local/bin/linphone")) }}
+.local/share/applications/linphone.desktop
+.local/share/icons/hicolor/scalable/apps/linphone.svg
+{{- end }}
+{{- if not (stat "/usr/lib/jvm/jdk1.8.0_202/bin/javaws") }}
+.java/deployment/security/exception.sites
+{{- end }}
