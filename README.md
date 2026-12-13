@@ -54,10 +54,7 @@ before running the command above.
 | `.config/paru/paru.conf` | AUR helper settings (Arch-based machines only) |
 | `.config/topgrade.toml` | topgrade: steps that are disabled |
 | `.config/mimeapps.list` | Default applications |
-| `.java/deployment/security/exception.sites` | Java Web Start exception list needed by `exhibeon` (from work-utilities) |
 | `.local/bin/scripts/archive` | Extract or create archives; guesses the mode from its arguments. An archive unpacks next to itself without a doubled folder (`NAME-2` when the name is taken). `s` also copies it to servers |
-| `.local/share/applications/` | Menu entries for Mirth Connect Administrator (`mirth-launcher`) and Linphone (`linphone`) |
-| `.local/share/icons/` | Icons for those menu entries |
 
 ## Conventions
 
@@ -95,7 +92,9 @@ before running the command above.
 
   The work-utilities bootstrap writes the work parts there (the connected VPNs
   in the prompt, its scripts for `s`, its topgrade commands), so machines set up
-  without it get none of them.
+  without it get none of them. The same goes for work applications: the
+  bootstrap writes the Mirth and Linphone menu entries, and `exhibeon` its own
+  Java exception list.
 - **`~/.ssh/config` is replaced without asking**, also when you wrote it by
   hand. On a machine that already has one: `chezmoi init` (asks for the
   login), `chezmoi diff ~/.ssh/config`, copy anything you want to keep, then
